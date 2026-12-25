@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,longtable}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={The critical almost Mathieu spectrum at the golden mean has zero half-dimensional measure},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage{tikz,pgfplots,placeins}
+\pgfplotsset{compat=1.16}
+\usepackage[capitalise,nameinlink]{cleveref}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HM}{\mathcal{H}}
+\newcommand{\Pt}{\mathcal{P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\qb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+
+\title{The critical almost Mathieu spectrum at the golden mean has zero half-dimensional measure}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\pdflinkmargin=0pt
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the spectrum of the critical almost Mathieu operator with golden mean frequency has zero Hausdorff measure of dimension $1/2$. The proof has two steps. First, for every irrational frequency this measure vanishes if the spectral measure of the singular Jacobi matrix of Jitomirskaya and Krasovsky at its end point is singular with respect to the density of states. Second, at the golden mean these two measures are mutually singular: the characteristic polynomials of Fibonacci size have asymptotically constant square against the density of states, while against the end measure their square has a smaller total mass and does not change the measure in the limit. The second step uses an exact expansion of these polynomials and the asymptotics of Sudler products at the golden mean due to Aistleitner, Technau and Zafeiropoulos.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 47B36, 28A78, 81Q10, 11K50.
+
+\noindent\textit{Keywords.} Almost Mathieu operator, critical coupling, golden mean, Hausdorff measure, density of states, Sudler product.
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{nt:alpha}For an irrational number $\alpha$ and a phase $\theta\in\R$ the critical almost Mathieu operator acts on $\ell^2(\Z)$ by
+\begin{equation}\label{eq:amo}
+(H_{\alpha,\theta}u)_k=u_{k+1}+u_{k-1}+2\cos\bigl(2\pi(\theta+k\alpha)\bigr)u_k .
+\end{equation}
+\leavevmode\phantomsection\label{nt:Sigma}Its spectrum does not depend on $\theta$; we denote it by $\Sigma_\alpha$, and we write $\HM^t$ for the $t$-dimensional Hausdorff measure. The set $\Sigma_\alpha$ has Lebesgue measure zero for every irrational $\alpha$ \cite{Las94,AK06}. Its fractal dimension has been studied for a long time. Jitomirskaya and Krasovsky \cite{JK19} proved that the Hausdorff dimension is at most $1/2$ for every irrational $\alpha$, with a revised proof together with Becker \cite{BJK26a}, and Becker, Jitomirskaya and Krasovsky \cite{BJK26b} proved that $\HM^{1/2}(\Sigma_\alpha)<\infty$. The measure $\HM^{1/2}(\Sigma_\alpha)$ vanishes when the partial quotients of $\alpha$ are unbounded \cite[Theorem 1.1]{Sh26}, hence for almost every $\alpha$. For frequencies with bounded partial quotients, \cite[Proposition 5.4]{HLQZ25} gives dimension smaller than $1/2$ when the partial quotients are large enough from some point on, how large depending on the earlier ones. The golden mean, where all partial quotients equal $1$, is not covered by these results, and whether $\HM^{1/2}(\Sigma_\alpha)$ vanishes there was asked in \cite{Sh26}. We prove that it does vanish. Numerical work of Wilkinson and Austin \cite{WA94} found a box dimension below $1/2$ there.
+
+\begin{theorem}\label{thm:golden}
+Let $\alpha=(\sqrt5-1)/2$. Then $\HM^{1/2}(\Sigma_\alpha)=0$.
+\end{theorem}
+
+In words, the spectrum can be covered by intervals for which the sum of the square roots of the lengths is as small as we please. The theorem gives no bound on the dimension below $1/2$.
+
+\leavevmode\phantomsection\label{nt:b}The proof uses the Jacobi representation of \cite{JK19}. Put $b(u)=2\sin(\pi u)$, and \leavevmode\phantomsection\label{nt:A}let $A$ be the Jacobi matrix on $\ell^2(\{0,1,2,\dots\})$ with zero diagonal and with the bond $b(k\alpha)$ between the sites $k-1$ and $k$. The spectrum of $A$ is $\Sigma_\alpha$. \leavevmode\phantomsection\label{nt:mu}Let $\mu$ be the spectral measure of $A$ at the site $0$, \leavevmode\phantomsection\label{nt:nu}and let $\nu$ be the density of states measure of \eqref{eq:amo}. Both are probability measures on $[-4,4]$.
+
+\begin{theorem}\label{thm:sing}
+Let $\alpha$ be irrational and \leavevmode\phantomsection\label{nt:Pt}let $\Pt$ be a finite partition of $[-5,5)$ into half-open intervals whose endpoints are not atoms of $\mu$. Then
+\begin{equation}\label{eq:thmsing}
+\HM^{1/2}(\Sigma_\alpha)\le 70\,Z(\Pt)^{3/4},\qquad Z(\Pt)=\sum_{J\in\Pt}\nu(J)^{2/3}\mu(J)^{1/3}.
+\end{equation}
+Consequently $\HM^{1/2}(\Sigma_\alpha)=0$ if $\mu$ and $\nu$ are mutually singular.
+\end{theorem}
+
+The second result is a sufficient condition for singularity when the partial quotients are bounded. \leavevmode\phantomsection\label{nt:qn}Let $p_n/q_n$ be the convergents of $\alpha$. \leavevmode\phantomsection\label{nt:SV}For $q\ge1$ put
+\[
+S_q=\prod_{i=1}^{q}\abs{b(i\alpha)},\qquad c_j=\frac{\abs{b((q-j+1)\alpha)\cdots b(q\alpha)}}{\abs{b(\alpha)\cdots b(j\alpha)}}\quad(0\le j\le q),\qquad V_q=\sum_{j=0}^{q}c_j^2 .
+\]
+Thus $c_j=S_q/(S_jS_{q-j})$, with $S_0=1$, is the modulus of a binomial coefficient built on the sines, and $c_0=c_q=1$.
+
+\begin{theorem}\label{thm:crit}
+Let $\alpha$ have bounded partial quotients. Suppose that along a subsequence of the denominators $q=q_n$ the limits $S_*=\lim S_q$ and $V_*=\lim V_q$ exist and $V_*>S_*$. Then $\mu$ and $\nu$ are mutually singular, and therefore $\HM^{1/2}(\Sigma_\alpha)=0$.
+\end{theorem}
+
+Since $V_q\ge2$, it is enough that $\liminf S_{q_n}<2$. At the golden mean $S_{q_n}$ tends to a limit near $2.407$, and one has to show that $V_{q_n}$ is eventually larger; six of its terms suffice.
+
+Cut $A$ at the bonds which are small because $k\alpha$ is close to an integer. This leaves blocks of lengths $q_n$ and $q_{n+1}$ whose eigenvalues cover $\Sigma_\alpha$ with small errors, as in \cref{fig:bonds}, and by a commutator identity of \cite{BJK26a} the variation of an eigenvalue with the phase of its block is controlled by the values of its eigenvector at the two ends of the block. Summed over the eigenvalues in an energy window $J$, the variation is controlled by $\mu(J)$, while the number of such eigenvalues is governed by $\nu(J)$. H\"older's inequality then gives \eqref{eq:thmsing}. For \cref{thm:crit} let $D_q$ be the characteristic polynomial of the first $q$ sites of $A$. Then $D_q^2\,d\mu$, divided by $S_q^2$, returns to $d\mu$ in the limit. On the other hand an expansion of $D_q$ with the sine binomials shows that $D_q^2$ tends weakly to the constant $V_*^2$ in $L^2(\nu)$. If $V_*>S_*$, these two facts are incompatible with a common absolutely continuous part. The symbols are listed in the table of notation at the end.
+
+The blocks and their eigenvalues are set up in \cref{sec:blocks}, and \cref{sec:sing} proves \cref{thm:sing}. \Cref{sec:poly,sec:binom} expand the characteristic polynomials and bound the sine binomials, \cref{sec:crit} proves \cref{thm:crit}, and \cref{sec:golden} applies it to the golden mean.
+
+\begin{figure}[ht]
+\centering
+\input{fig_bonds}
+\caption{The moduli of the first $45$ bonds of $A$ at the golden mean. The bonds in red, at $k=8,13,21,26,34,42$, are those with $k\alpha$ within $\rho=\tfrac12(\norm{5\alpha}+\norm{8\alpha})$ of an integer; the dashed line is $2\sin\pi\rho$. Cutting there leaves blocks of lengths $8$ and $5$.}
+\label{fig:bonds}
+\end{figure}
+
+\section{Blocks and eigenvalues}\label{sec:blocks}
+\leavevmode\phantomsection\label{nt:thn}We use the standard facts on continued fractions \cite{Khi64}. Write $\norm x$ for the distance from $x$ to the nearest integer, $a_n$ for the partial quotients, $\theta_n=q_n\alpha-p_n$ and $d_n=\abs{\theta_n}=\norm{q_n\alpha}$. Consecutive $\theta_n$ have opposite signs, $q_{n+1}=a_{n+1}q_n+q_{n-1}$, $1/(q_n+q_{n+1})<d_n<1/q_{n+1}$, and $\norm{k\alpha}\ge d_n$ for $1\le k<q_{n+1}$.
+
+\leavevmode\phantomsection\label{nt:Hx}For $x\in\R$ let $H_x$ be the Jacobi operator on $\ell^2(\Z)$ given by
+\[
+(H_xu)_k=b\bigl(x+(k+1)\alpha\bigr)u_{k+1}+b(x+k\alpha)u_{k-1}.
+\]
+\leavevmode\phantomsection\label{nt:delta}Let $\delta_k$ be the standard basis vectors. The spectrum of $H_x$ is $\Sigma_\alpha$ for every $x$, and so is the spectrum of $A$ \cite[Theorem 3.1]{JK19}, \cite[Lemma 2.2]{Sh26}. The operators $H_x$ and $H_{\alpha,\theta}$ represent the same element of the irrational rotation algebra, whose trace is unique. Hence
+\begin{equation}\label{eq:dos}
+\int f\,d\nu=\int_0^1\ip{\delta_0}{f(H_x)\delta_0}\,dx
+\end{equation}
+for continuous $f$. The measure $\nu$ has no atoms.
+
+\leavevmode\phantomsection\label{nt:d}In this section and the next we fix $n\ge2$ with $q_n\ge2$ and put
+\[
+d=d_n,\qquad\rho=\tfrac12(d_n+d_{n+1})<d,\qquad\varepsilon=2\pi d .
+\]
+\leavevmode\phantomsection\label{nt:BN}Cut $A$ at the bonds $b(k\alpha)$, $k\ge1$, with $k\alpha\in[-\rho,\rho)$ modulo $1$. This leaves blocks of $N$ consecutive sites with $N\in\{q_n,q_{n+1}\}$, and each block is unitarily equivalent, by a diagonal matrix of signs, to the $N\times N$ matrix $B_N(y)$ with zero diagonal and bonds $b(y+i\alpha)$, $1\le i<N$, for some $y$ with $\abs y\le\rho$ \cite[Section 3]{Sh26}. \leavevmode\phantomsection\label{nt:Pe}Let $P_e$ be the projection onto the two end sites of a block, $s$ a real number with $\abs s\le\varepsilon$, and $\lambda_j(y,s)$, $1\le j\le N$, the eigenvalues of $B_N(y)+sP_e$ in increasing order. They are simple, because $\norm{i\alpha}\ge d>\rho$ for $1\le i<q_{n+1}$, so that no inner bond vanishes. \leavevmode\phantomsection\label{nt:IjN}Put
+\[
+I^N_j=\Bigl[\min_{\abs y\le\rho}\lambda_j(y,-\varepsilon),\ \max_{\abs y\le\rho}\lambda_j(y,\varepsilon)\Bigr].
+\]
+
+\begin{lemma}[{\cite[Lemma 3.1]{Sh26}}]\label{lem:cover}
+$\Sigma_\alpha$ is contained in the union of the intervals $I^N_j$, $N\in\{q_n,q_{n+1}\}$, $1\le j\le N$.
+\end{lemma}
+
+\leavevmode\phantomsection\label{nt:kap}Let $k_r=0$ for $r=0$ and for odd $r$, let $k_{2j}=(-1)^{j+1}\pi/(2\sin\pi j\alpha)$ for $j\ne0$, and put $\kappa_N^2=\sum_{r=1}^Nk_r^2$. \leavevmode\phantomsection\label{nt:v}Define $v_1,\dots,v_4\in\R^N$ by
+\[
+v_1(i)=k_{i+1},\quad v_2(i)=k_i,\quad v_3(i)=k_{N-i},\quad v_4(i)=k_{N-1-i}\qquad(0\le i<N).
+\]
+\leavevmode\phantomsection\label{nt:psi}Let $\psi_1,\dots,\psi_N$ be real normalised eigenvectors of $B_N(y)+sP_e$, ordered as the eigenvalues, and $w_j=\psi_j(0)^2+\psi_j(N-1)^2$, so that $\sum_jw_j=2$.
+
+\begin{lemma}\label{lem:var}
+One has $\partial\lambda_j/\partial s=w_j$ and, with $b_0=b(y)$ and $b_N=b(y+N\alpha)$,
+\begin{equation}\label{eq:var}
+\frac{\partial\lambda_j}{\partial y}=2\psi_j(0)\bigl(-b_0\ip{v_1}{\psi_j}+s\ip{v_2}{\psi_j}\bigr)+2\psi_j(N-1)\bigl(b_N\ip{v_3}{\psi_j}-s\ip{v_4}{\psi_j}\bigr).
+\end{equation}
+Moreover $\norm{v_i}\le\kappa_N\le1.01/d$, $\abs{b_0}\le2\pi d$ and $\abs{b_N}\le4\pi d$.
+\end{lemma}
+
+\begin{proof}
+The derivative in $s$ is the first order perturbation formula. Identity \eqref{eq:var} comes from the commutator identity of Becker, Jitomirskaya and Krasovsky \cite[Lemma 7.6]{BJK26a}; in the present normalisation it is displayed in the proof of \cite[Lemma 4.2]{Sh26}. The bound $\kappa_{q_n}\le\kappa_{q_{n+1}}\le1.01/d$ is \cite[Lemma 4.3]{Sh26}. The last two bounds follow from $\abs{b(u)}\le2\pi\norm u$, since $\abs y\le\rho<d$ and $\norm{N\alpha}\le d$.
+\end{proof}
+
+\section{Singular measures and the half-dimensional measure}\label{sec:sing}
+In this section we prove \cref{thm:sing}. Let $\Pt$ be as in the theorem. The endpoints of its intervals are atoms neither of $\mu$ nor of $\nu$. \leavevmode\phantomsection\label{nt:G}For $N\in\{q_n,q_{n+1}\}$ and $J\in\Pt$ put
+\[
+G_J=\{j:\lambda_j(0,0)\in J\},\qquad\nu_N(J)=\frac{\#G_J}{N},\qquad m_J=\sup_{\abs y\le\rho,\,\abs s\le\varepsilon}\ \frac12\sum_{j\in G_J}w_j ,
+\]
+where $w_j$ is taken at $(y,s)$. Each $j$ belongs to exactly one $G_J$, since $\norm{B_N(0)}\le4$, and $m_J\le1$. These quantities depend on $N$.
+
+\subsection*{Limits}
+We have $\norm{B_N(y)+sP_e-B_N(0)}\le4\pi\rho+\varepsilon\le6\pi d$. Hence the eigenvalues $\lambda_j(y,s)$ with $j\in G_J$ lie within $6\pi d$ of $J$. The bonds of $B_N(y)$, read from the first site, tend to $\abs{b(\alpha)},\abs{b(2\alpha)},\dots$ in modulus as $n\to\infty$. Read from the last site they are $\abs{b(y+(N-i)\alpha)}=\abs{b(y+\theta-i\alpha)}$, with $\theta=N\alpha-p$ for the nearest integer $p$, and they have the same limits. Signs of bonds can be removed by diagonal unitaries, and $s\to0$. So the spectral measures of $B_N(y)+sP_e$ at both end sites tend weakly to $\mu$, uniformly in $(y,s)$, and therefore $\limsup m_J\le\mu(J)$. Since $\nu_N$ is given by the eigenvalue counting measure of the first $N$ sites of $H_0$, and the phases $i\alpha$ are equidistributed modulo $1$, we also have $\nu_N(J)\to\nu(J)$.
+
+\subsection*{Variation on a window}
+\leavevmode\phantomsection\label{nt:sigma}Put $\sigma_J(y,s)=(4\kappa_N^2)^{-1}\sum_{j\in G_J}\sum_{i=1}^4\ip{v_i}{\psi_j}^2$. Bessel's inequality gives $\sum_{J}\sigma_J\le1$. By \eqref{eq:var} and \cref{lem:var},
+\[
+\Bigl|\frac{\partial\lambda_j}{\partial y}\Bigr|\le8\pi d\,\bigl(\abs{\psi_j(0)}+\abs{\psi_j(N-1)}\bigr)\sum_{i=1}^4\abs{\ip{v_i}{\psi_j}} .
+\]
+Apply the Cauchy--Schwarz inequality to the sum over $j\in G_J$, with $(\abs a+\abs{a'})^2\le2(a^2+a'^2)$ for the first factor and $(\sum_{i=1}^4\abs{x_i})^2\le4\sum x_i^2$ for the second. This gives
+\begin{equation}\label{eq:window}
+\sum_{j\in G_J}\Bigl|\frac{\partial\lambda_j}{\partial y}\Bigr|\le64\pi d\,\kappa_N(m_J\sigma_J)^{1/2}\le204\,(m_J\sigma_J)^{1/2}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:sbar}Let $\bar\sigma_J$ be the average of $\sigma_J(y,\pm\varepsilon)$ over $\abs y\le\rho$ and both signs, so that $\sum_J\bar\sigma_J\le1$. An endpoint of $I^N_j$ is attained at some phase, and one can pass from $(y,-\varepsilon)$ to $(y',\varepsilon)$ by moving first in $y$ to $0$, then in $s$, then in $y$ to $y'$. Hence
+\[
+\abs{I^N_j}\le\int_{-\rho}^{\rho}\Bigl(\Bigl|\frac{\partial\lambda_j}{\partial y}(y,-\varepsilon)\Bigr|+\Bigl|\frac{\partial\lambda_j}{\partial y}(y,\varepsilon)\Bigr|\Bigr)dy+\int_{-\varepsilon}^{\varepsilon}w_j(0,s)\,ds .
+\]
+Sum over $j\in G_J$, use \eqref{eq:window} and Jensen's inequality in the first term, and $\sum_{G_J}w_j\le2m_J$ in the second. Since $\rho<d$,
+\begin{equation}\label{eq:sumI}
+\sum_{j\in G_J}\abs{I^N_j}\le d\,\bigl(816\,(m_J\bar\sigma_J)^{1/2}+26\,m_J\bigr).
+\end{equation}
+
+\subsection*{The sum of square roots}
+Applied to the partition with one interval, \eqref{eq:sumI} gives $\abs{I^N_j}\le842\,d_n$ for every $N$ and $j$. So the lengths of the covering intervals of \cref{lem:cover} tend to $0$. For a general $\Pt$, the Cauchy--Schwarz inequality, $\#G_J=N\nu_N(J)$, $Nd_n<1$ and \eqref{eq:sumI} give
+\[
+\sum_{j\in G_J}\abs{I^N_j}^{1/2}\le29\,\nu_N(J)^{1/2}m_J^{1/4}\bar\sigma_J^{1/4}+6\,\nu_N(J)^{1/2}m_J^{1/2}.
+\]
+\leavevmode\phantomsection\label{nt:ZN}Put $Z_N=\sum_J\nu_N(J)^{2/3}m_J^{1/3}$. Since $\nu_N(J)^{1/2}m_J^{1/4}=(\nu_N(J)^{2/3}m_J^{1/3})^{3/4}$ and $\nu_N(J)^{1/2}m_J^{1/2}=(\nu_N(J)^{2/3}m_J^{1/3})^{3/4}m_J^{1/4}$, H\"older's inequality with the exponents $4/3$ and $4$ gives
+\[
+\sum_{j=1}^{N}\abs{I^N_j}^{1/2}\le29\,Z_N^{3/4}+6\,Z_N^{3/4}\Bigl(\sum_Jm_J\Bigr)^{1/4}.
+\]
+As $n\to\infty$ we have $\limsup Z_N\le Z(\Pt)$ and $\limsup\sum_Jm_J\le1$. Adding the two values of $N$,
+\[
+\limsup_{n\to\infty}\sum_{N,j}\abs{I^N_j}^{1/2}\le70\,Z(\Pt)^{3/4},
+\]
+and \eqref{eq:thmsing} follows from \cref{lem:cover}.
+
+\leavevmode\phantomsection\label{nt:KU}Suppose that $\mu$ and $\nu$ are mutually singular, and let $\eta>0$. There are a compact set $K$ and an open set $U\supset K$ with $\mu(K)>1-\eta$ and $\nu(U)<\eta$. Choose $\Pt$ with mesh smaller than the distance from $K$ to the complement of $U$. The intervals which meet $K$ lie in $U$, and by H\"older's inequality their contribution to $Z(\Pt)$ is at most $\eta^{2/3}$. The other intervals are disjoint from $K$, and their contribution is at most $\eta^{1/3}$. So $Z(\Pt)$ can be made arbitrarily small. This proves \cref{thm:sing}.
+
+\section{An expansion of the characteristic polynomials}\label{sec:poly}
+\leavevmode\phantomsection\label{nt:Dk}Let $D_k(E)$ be the characteristic polynomial $\det(E-A_k)$ of the restriction $A_k$ of $A$ to the sites $0,\dots,k-1$. Thus $D_0=1$, $D_1=E$ and
+\begin{equation}\label{eq:rec}
+D_{k+1}=E\,D_k-b(k\alpha)^2D_{k-1}\qquad(k\ge1).
+\end{equation}
+\leavevmode\phantomsection\label{nt:br}Write $[m]=b(m\alpha)$, $[m]!=[1][2]\cdots[m]$ and $\qb kj=[k]!/([j]!\,[k-j]!)$ for $0\le j\le k$, with $\qb kj=0$ otherwise. Since $\alpha$ is irrational, $[m]\ne0$ for $m\ne0$. In the notation of the introduction, $c_j=\bigl|\qb qj\bigr|$.
+
+\begin{lemma}\label{lem:expand}
+For every $x\in\R$ and $k\ge0$,
+\begin{equation}\label{eq:expand}
+D_k(H_x)\delta_0=\sum_{j=0}^{k}\qb kj\Bigl(\prod_{i=1}^{k}b\bigl(x+(i-j)\alpha\bigr)\Bigr)\delta_{k-2j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The case $k=0$ is clear, and $k=1$ is the formula for $H_x\delta_0$. Assume \eqref{eq:expand} up to $k\ge1$ and apply \eqref{eq:rec} with $E=H_x$. \leavevmode\phantomsection\label{nt:br2}Write $\{t\}=b(x+t\alpha)$ and $C_{k,j}=\qb kj\prod_{i=1}^k\{i-j\}$, with $C_{k,j}=0$ outside $0\le j\le k$. Comparing the coefficients of $\delta_{k+1-2j}$, we have to show that
+\[
+C_{k+1,j}=\{k-2j+1\}\,C_{k,j}+\{k-2j+2\}\,C_{k,j-1}-[k]^2\,C_{k-1,j-1}.
+\]
+The cases $j=0$ and $j=k+1$ are immediate. For $1\le j\le k$ put $m=k+1-j$. All four terms contain the product of $\{t\}$ over $2-j\le t\le m-1$. After cancelling it, and then the common factor $[m+j-1]!/([j]!\,[m]!)$ of the binomial coefficients, the claim becomes
+\[
+[m+j]\{m\}\{1-j\}=[m]\{m-j\}\{1-j\}+[j]\{m-j+1\}\{m\}-[m+j-1]\,[j]\,[m].
+\]
+The addition formulas give $[m+j]\{m\}-[m]\{m-j\}=[j]\{2m\}$, so it remains to check that
+\[
+\{1-j\}\{2m\}-\{m-j+1\}\{m\}=-[m]\,[m+j-1],
+\]
+which follows from the addition formulas again.
+\end{proof}
+
+For example, $D_2(E)=E^2-b(\alpha)^2$, and \eqref{eq:expand} with $k=2$ describes $H_x^2\delta_0-b(\alpha)^2\delta_0$: its three terms sit on the sites $2$, $0$ and $-2$, with the middle coefficient $\qb21=b(2\alpha)/b(\alpha)=2\cos\pi\alpha$. At $x=0$ only the term on the site $2$ survives.
+
+\leavevmode\phantomsection\label{nt:Phi}Put $\Phi_q(y)=\prod_{i=1}^qb(y+i\alpha)$. Shifting \eqref{eq:expand} by $m$ sites gives
+\begin{equation}\label{eq:shift}
+D_q(H_x)\delta_m=\sum_{j=0}^{q}\qb qj\,\Phi_q\bigl(x+(m-j)\alpha\bigr)\,\delta_{m+q-2j}.
+\end{equation}
+At $x=0$ and $m=0$ all terms with $j\ge1$ vanish. Since $A$ is the restriction of $H_0$ to the sites $k\ge0$, which is invariant,
+\begin{equation}\label{eq:end}
+D_q(A)\,\delta_0=\Phi_q(0)\,\delta_q,\qquad\abs{\Phi_q(0)}=S_q .
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+One has $\int_0^1\Phi_q(y)^2\,dy=V_q$ and $\int D_q^2\,d\nu=V_q^2$.
+\end{lemma}
+
+\begin{proof}
+By the identity $b(u)=ie^{-i\pi u}(1-e^{2\pi iu})$ and the $q$-binomial theorem,
+\begin{equation}\label{eq:fourier}
+\Phi_q(y)=\sum_{m=0}^{q}\phi_m\,e^{\pi i(2m-q)y},\qquad\abs{\phi_m}=c_m .
+\end{equation}
+Parseval's formula gives the first identity. For the second, take the square of the norm in \eqref{eq:shift} with $m=0$, integrate over $x\in[0,1]$, note that $\abs{\Phi_q}$ has period $1$, and use \eqref{eq:dos}.
+\end{proof}
+
+\section{Sine binomials for bounded partial quotients}\label{sec:binom}
+The error terms in the proof of \cref{thm:crit} are sums of products of the sine binomials $c_j$, and they are small because $c_j$ is small unless $j\alpha$ is close to an integer. \phantomsection\label{nt:M}Here $a_n\le M$ for all $n$, and $q=q_n$ with $n$ large.
+
+\begin{lemma}\label{lem:binom}
+There is a constant $C_\alpha$, depending on $\alpha$ only, with $c_j\le C_\alpha\norm{q\alpha}/\norm{j\alpha}$ for $1\le j\le q-1$.
+\end{lemma}
+
+\begin{proof}
+Since $\abs{b((q-i)\alpha)}=\abs{b(i\alpha-\theta_n)}$,
+\[
+c_j=\Bigl|\frac{b(\theta_n)}{b(j\alpha)}\Bigr|\prod_{i=1}^{j-1}\Bigl|\frac{b(i\alpha-\theta_n)}{b(i\alpha)}\Bigr| .
+\]
+The first factor is at most $\pi\norm{q\alpha}/(2\norm{j\alpha})$. For $1\le i<q$ we have $\norm{i\alpha}\ge d_{n-1}>\abs{\theta_n}$, so $i\alpha$ and $i\alpha-\theta_n$ lie between the same two consecutive integers, where $\log\abs{\sin\pi t}$ is concave. \leavevmode\phantomsection\label{nt:Theta}Hence the product is at most $\exp(-\pi\theta_n\,\Theta_j)$ with $\Theta_j=\sum_{i=1}^{j-1}\cot(\pi i\alpha)$. Since $\abs{\theta_n}<1/q$, it is enough to show $\abs{\Theta_j}=O(q)$ uniformly in $j\le q$.
+
+Put $p=p_n$. For $i<q$ we have $\abs{i\alpha-ip/q}\le\abs{\theta_n}$ and $\norm{ip/q}\ge1/q$, and there is $\lambda<1$, depending on $M$ only, with $q\abs{\theta_n}\le\lambda$. So every point between $i\alpha$ and $ip/q$ has distance at least $(1-\lambda)\norm{ip/q}$ from $\Z$. By the mean value theorem, replacing $\alpha$ by $p/q$ changes $\Theta_j$ by at most a constant times
+\[
+\sum_{i=1}^{q-1}\frac{\abs{\theta_n}}{\norm{ip/q}^2}=O(q).
+\]
+It remains to bound $R_j=\sum_{i<j}\cot(\pi ip/q)$. The inverse of $p$ modulo $q$ is $\pm q_{n-1}$. \leavevmode\phantomsection\label{nt:chi}Put $l=ip$ modulo $q$, and let $\chi(l)$ be $1$ if the residue of $\pm q_{n-1}l$ modulo $q$ lies in $[1,j-1]$ and $0$ otherwise. Then
+\[
+R_j=\sum_{1\le l<q/2}\cot(\pi l/q)\,\bigl(\chi(l)-\chi(-l)\bigr).
+\]
+Here $\cot(\pi l/q)=q/(\pi l)+O(1)$, and the $O(1)$ terms contribute $O(q)$. \leavevmode\phantomsection\label{nt:beta}We count the $l\le X<q$ with $\chi(l)=1$, that is, with $\pm l\beta$ modulo $1$ in the arc $[1/q,(j-1)/q]$, where $\beta=q_{n-1}/q_n=[0;a_n,\dots,a_1]$. Let $Q$ be the denominator of a convergent $P/Q$ of $\beta$. Since $\abs{\beta-P/Q}\le Q^{-2}$, any $Q$ consecutive values of $\pm l\beta$ are, modulo $1$, within $1/Q$ of the points of a translate of $Q^{-1}\Z$, one for each point. So an arc of length $\lambda_0$ contains $Q\lambda_0+O(1)$ of them. The partial quotients of $\beta$ are at most $M$, so $[1,X]$ splits into $O(1+\log X)$ blocks of consecutive integers whose lengths are such denominators \cite[Chapter 2, Section 3]{KN74}. Hence the number of $l\le X$ with $\chi(l)=1$ is $X(j-1)/q+O(1+\log X)$, uniformly in $j$, and the same holds for $\chi(-l)$. So $\Delta(X)=\sum_{l\le X}(\chi(l)-\chi(-l))$ is $O(1+\log X)$, and summation by parts shows that $\sum_{l<q/2}(\chi(l)-\chi(-l))/l$ is bounded. Therefore $R_j=O(q)$.
+\end{proof}
+
+\begin{corollary}\label{cor:binom}
+Along $q=q_n$:
+\begin{enumerate}
+\item[\textup{(a)}] $\sum_{j}c_j^t$ is bounded for every $t>1$; in particular $V_q$ is bounded;
+\item[\textup{(b)}] $\sum_jc_j=O(\log q)$;
+\item[\textup{(c)}] for every integer $l\ne0$, $\sum_jc_jc_{j+l}\to0$;
+\item[\textup{(d)}] for every $\eta>0$, the sum of $c_j^2$ over the $0<j<q$ with $\norm{j\alpha}>\eta$ tends to $0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The points $j\alpha$, $0\le j<q$, are separated by at least $d_{n-1}\ge1/(2q)$ modulo $1$. Hence $\sum_{0<j<q}\norm{j\alpha}^{-t}$ is $O(q^t)$ for $t>1$ and $O(q\log q)$ for $t=1$. Together with $\norm{q\alpha}<1/q$ and \cref{lem:binom}, this gives (a) and (b). For (c) let $0<j<q$ and $0<j+l<q$. One of $\norm{j\alpha}$ and $\norm{(j+l)\alpha}$ is at least $\norm{l\alpha}/2$, so $\min(c_j,c_{j+l})=O(1/q)$, and the sum over these $j$ is $O((\log q)/q)$ by (b). The remaining terms equal $c_{\abs l}$, which tends to $0$ by \cref{lem:binom}. Part (d) follows from $c_j\le C_\alpha/(q\eta)$.
+\end{proof}
+
+\section{The criterion for singularity}\label{sec:crit}
+We prove \cref{thm:crit}. Let $q$ run through the subsequence of the theorem; all limits, and the terms $o(1)$, are taken along it.
+
+\paragraph{The end measure.}
+For continuous $f$, \eqref{eq:end} gives $\int D_q^2f\,d\mu=\ip{D_q(A)\delta_0}{f(A)D_q(A)\delta_0}=S_q^2\ip{\delta_q}{f(A)\delta_q}$. As $q=q_n$, the bond $b(q\alpha)$ tends to $0$ and $\abs{b((q+i)\alpha)}\to\abs{b(i\alpha)}$. So the spectral measure of $A$ at $\delta_q$ tends to $\mu$, and
+\begin{equation}\label{eq:endlim}
+\int D_q^2f\,d\mu\to S_*^2\int f\,d\mu .
+\end{equation}
+
+\paragraph{The density of states.}
+We show that for continuous $f$
+\begin{equation}\label{eq:doslim}
+\int D_q^2f\,d\nu\to V_*^2\int f\,d\nu .
+\end{equation}
+Since $\int D_q^2\,d\nu=V_q^2$ is bounded, it is enough to take $f$ a polynomial, of degree $r$. \leavevmode\phantomsection\label{nt:f0}By \eqref{eq:dos} and \eqref{eq:shift} the left side is the sum over $j$ and $j'$ of
+\[
+\qb qj\qb q{j'}\int_0^1\Phi_q(x-j\alpha)\,\Phi_q(x-j'\alpha)\,\ip{\delta_{q-2j}}{f(H_x)\delta_{q-2j'}}\,dx .
+\]
+The matrix element vanishes if $2\abs{j-j'}>r$. The terms with $0<2\abs{j-j'}\le r$ are bounded by $c_jc_{j'}V_q\sup\abs f$, the supremum taken over $[-4,4]$, and their sum tends to $0$ by \cref{cor:binom}(c). Put $f_0(z)=\ip{\delta_0}{f(H_z)\delta_0}$, a trigonometric polynomial of bounded degree. After the substitution $y=x-j\alpha$ the term with $j'=j$ is
+\[
+c_j^2\int_0^1\Phi_q(y)^2f_0\bigl(y+(q-j)\alpha\bigr)\,dy .
+\]
+Here $(q-j)\alpha$ differs from $-j\alpha$ by $\theta_n$ modulo $1$. By \cref{cor:binom}(d) the weight $c_j^2$ is concentrated where $\norm{j\alpha}$ is small, apart from $j=q$, where $(q-j)\alpha=0$. So the sum over $j$ equals $V_q\int_0^1\Phi_q^2f_0+o(1)$. Finally, by \eqref{eq:fourier} the Fourier coefficient of $\Phi_q^2$ at a frequency $l\ne0$ is at most $\sum_mc_mc_{m+l}$ in modulus, which tends to $0$. So $\int\Phi_q^2f_0=V_q\int_0^1f_0+o(1)=V_q\int f\,d\nu+o(1)$, and \eqref{eq:doslim} follows.
+
+\paragraph{A bound for the fourth moment.}
+\leavevmode\phantomsection\label{nt:W}On $L^2([0,2];\ell^2(\Z))$ let $W_{a,r}$, $a,r\in\Z$, be the unitaries which act in the fibre $x$ by $\delta_m\mapsto e^{\pi ia(x+m\alpha)}\delta_{m+r}$. \leavevmode\phantomsection\label{nt:tau}They generate the crossed product of $L^\infty(\R/2\Z)$ by the rotation through $\alpha$. On it $\tau(T)=\frac12\int_0^2\ip{\delta_0}{T_x\delta_0}\,dx$ is a faithful normal trace, and the $W_{a,r}$ are orthonormal in $L^2(\tau)$. So the map $(z_{a,r})\mapsto\sum z_{a,r}W_{a,r}$ is a contraction from $\ell^1$ into the algebra with its operator norm and an isometry from $\ell^2$ into $L^2(\tau)$. By interpolation \cite{PX03} it is a contraction from $\ell^{4/3}$ into $L^4(\tau)$. By \eqref{eq:shift} and \eqref{eq:fourier}, the family $D_q(H_x)$ is a combination of the $W_{2m-q,\,q-2j}$ with coefficients of modulus $c_jc_m$. Since $\tau(f(H))=\int f\,d\nu$,
+\[
+\int D_q^4\,d\nu\le\Bigl(\sum_{j}c_j^{4/3}\Bigr)^6,
+\]
+which is bounded by \cref{cor:binom}(a).
+
+\paragraph{Mutual singularity.}
+By \eqref{eq:doslim} and the last bound, $D_q^2$ converges to the constant $V_*^2$ weakly in $L^2(\nu)$. \leavevmode\phantomsection\label{nt:h}Write $\mu=h\,\nu+\mu_s$ with $\mu_s$ singular with respect to $\nu$, and let $h_T=\min(h,T)$. For continuous $f\ge0$,
+\[
+\int D_q^2f\,d\mu\ge\int D_q^2f\,h_T\,d\nu\to V_*^2\int f\,h_T\,d\nu .
+\]
+With \eqref{eq:endlim} this gives $S_*^2\,\mu\ge V_*^2\,h_T\,\nu$ as measures, hence $S_*^2h\ge V_*^2h_T$ for $\nu$-almost every energy. Letting $T\to\infty$ we get $S_*^2h\ge V_*^2h$. Since $V_*>S_*$, it follows that $h=0$. So $\mu$ and $\nu$ are mutually singular, and \cref{thm:sing} gives $\HM^{1/2}(\Sigma_\alpha)=0$.
+
+\section{The golden mean}\label{sec:golden}
+\leavevmode\phantomsection\label{nt:F}Let $\alpha=(\sqrt5-1)/2$. The convergent denominators are the Fibonacci numbers $F_n$, and $F_n\alpha-F_{n-1}=(-1)^{n+1}\alpha^n$. \leavevmode\phantomsection\label{nt:PF}Following \cite{ATZ} put
+\[
+P_{F_n}(\alpha,\varepsilon')=\prod_{r=1}^{F_n}2\Bigl|\sin\pi\Bigl(r\alpha+(-1)^{n+1}\frac{\varepsilon'}{F_n}\Bigr)\Bigr|,\qquad u(t)=2\sqrt5\Bigl(t-\frac{\{t\alpha\}-1/2}{\sqrt5}\Bigr),
+\]
+where $\{\cdot\}$ denotes the fractional part. \leavevmode\phantomsection\label{nt:G1}By \cite[Theorem 1 and Proposition 1]{ATZ} the functions $P_{F_n}(\alpha,\cdot)$ converge, uniformly on compact subsets of $(-0.26,0.58)$, to a function $G>1$ of the form
+\[
+G(\varepsilon')=K\,\bigl|\varepsilon'\sqrt5+1\bigr|\prod_{t=1}^{\infty}\Bigl|1-\frac{(2\varepsilon'\sqrt5+1)^2}{u(t)^2}\Bigr|,
+\]
+with a constant $K>0$, and by \cite[Theorem 2]{ATZ}
+\begin{equation}\label{eq:C1}
+C_1=G(0)=(1+\alpha)\prod_{t=1}^{\infty}\frac{1-u(t)^{-2}}{1-5\,u(t)^{-2}} .
+\end{equation}
+
+\begin{lemma}\label{lem:sudler}
+$S_{F_n}\to C_1$ and $S_{2F_n}\to L$, where
+\begin{equation}\label{eq:L}
+L=C_1\,G(1/\sqrt5)=2\,C_1^2\prod_{t=1}^{\infty}\frac{1-9\,u(t)^{-2}}{1-u(t)^{-2}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first limit is $P_{F_n}(\alpha,0)\to G(0)$. For the second, $(F_n+r)\alpha$ equals $r\alpha+(-1)^{n+1}\alpha^n$ modulo $1$, so $S_{2F_n}=S_{F_n}\,P_{F_n}(\alpha,F_n\alpha^n)$, and $F_n\alpha^n\to1/\sqrt5\in(-0.26,0.58)$. All factors in \eqref{eq:L} are positive, since $u(1)^2>17$ and $u(t)$ is larger for $t\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:golden}]
+\leavevmode\phantomsection\label{nt:Lam}For large $n$ the indices $0$, $F_{n-3}$, $F_{n-2}$, $F_{n-1}$, $2F_{n-2}$, $F_n$ are distinct. Take $q=F_n$. Then $c_0=c_q=1$, and
+\[
+c_{F_{n-1}}=c_{F_{n-2}}=\frac{S_{F_n}}{S_{F_{n-1}}S_{F_{n-2}}},\qquad c_{2F_{n-2}}=c_{F_{n-3}}=\frac{S_{F_n}}{S_{F_{n-3}}\,S_{2F_{n-2}}},
+\]
+because $F_n-F_{n-3}=2F_{n-2}$. By \cref{lem:sudler} the first ratio tends to $1/C_1$ and the second to $1/L$. Therefore
+\[
+\liminf_{n\to\infty}V_{F_n}\ge\Lambda=2+\frac{2}{C_1^2}+\frac{2}{L^2}.
+\]
+It remains to see that $\Lambda>C_1$. The products in \eqref{eq:C1} and \eqref{eq:L} converge absolutely. We have $u(t)\ge2\sqrt5\,t-1$, so the tail beyond $T$ of $\sum u(t)^{-2}$ is at most $\bigl(2\sqrt5\,(2\sqrt5\,T-1)\bigr)^{-1}$. Evaluating the first $2\cdot10^5$ factors in interval arithmetic and bounding the tails in this way gives
+\[
+2.40711<C_1<2.40712,\qquad4.72100<L<4.72104 .
+\]
+Hence $\Lambda>2.4349>C_1$. By \cref{cor:binom}(a) the numbers $V_{F_n}$ are bounded, so along a subsequence they converge to a limit $V_*\ge\Lambda$, while $S_{F_n}\to C_1<V_*$. Now apply \cref{thm:crit}.
+\end{proof}
+
+\Cref{fig:binom} shows where the sum of squares comes from at $q=F_{12}=144$. The six terms used in the proof add up to about $2.4350$, and the whole sum is about $2.5773$. \Cref{fig:sv} shows the two sequences. The values of $V_{F_n}$ approach a number near $2.57734$, above the bound $\Lambda$ which the proof uses.
+
+\begin{figure}[ht]
+\centering
+\input{fig_binom}
+\caption{Six terms of $V_{144}$ already exceed the limit of the product. The squares $c_j^2$, $0\le j\le144$, at the golden mean; the dots mark the indices $0,34,55,89,110,144$ used in the proof. The dashed line is at $1/C_1^2$ and the dotted line at $1/L^2$, which are the limits of $c_{55}^2=c_{89}^2$ and of $c_{34}^2=c_{110}^2$ as $144$ is replaced by larger Fibonacci numbers.}
+\label{fig:binom}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{fig_sv}
+\caption{$V_{F_n}$ stays above $\Lambda$, while $S_{F_n}$ oscillates about its limit $C_1<\Lambda$. The sum of squares $V_{F_n}$ (circles) and the product $S_{F_n}$ (squares) for $4\le n\le20$ at the golden mean, computed in floating point; $\Lambda$ (dashed) is the lower bound for the limit inferior of $V_{F_n}$ and $C_1$ is dotted.}
+\label{fig:sv}
+\end{figure}
+
+\FloatBarrier
+\section*{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Is the Hausdorff dimension of $\Sigma_\alpha$ smaller than $1/2$ at the golden mean? The proof shows that the sum of the square roots of the lengths of the covering intervals tends to $0$, but it gives no power of $d_n$. That would need a rate at which $Z(\Pt)$ tends to $0$ with the mesh of $\Pt$, and mutual singularity alone gives none.
+\item Is $\HM^{1/2}(\Sigma_\alpha)=0$ for every $\alpha$ with bounded partial quotients? By \cref{thm:crit} it is enough to find a subsequence with $\lim V_{q_n}>\lim S_{q_n}$. At the golden mean both sides are controlled by the explicit limit function of \cite{ATZ}. For a general bounded sequence of partial quotients we have no such control of $S_{q_n}$.
+\item Are $\mu$ and $\nu$ mutually singular for every irrational $\alpha$? For unbounded partial quotients the measure $\HM^{1/2}(\Sigma_\alpha)$ vanishes by another argument \cite{Sh26}, which does not compare the two measures. Our proof stops at \cref{lem:binom}: its constant depends on the bound for the partial quotients, and without it the error terms in the proof of \cref{thm:crit} are not controlled.
+\item Is $\HM^{1/2}(\Sigma)=0$ for the spectra $\Sigma$ in the zero measure regime of the extended Harper model, for which finiteness is known \cite{BJK26b}? The bonds there are no longer of the form $2\sin(\pi u)$, and \cref{lem:expand}, which produces the sine binomials, has no evident analogue.
+\item Is $\HM^{1/2}(\Sigma_\alpha)$ positive when $\mu$ is not singular with respect to $\nu$? The inequality \eqref{eq:thmsing} goes in one direction only, since it is proved by covering. A lower bound would need a measure on $\Sigma_\alpha$ with controlled mass on small intervals.
+\end{enumerate}
+
+\section*{Code and data availability}
+The scripts \texttt{constants.py}, for the bounds on $C_1$, $L$ and $\Lambda-C_1$, and \texttt{figures.py}, for the three figures, are at \url{https://github.com/yspennstate/critical-almost-mathieu-golden-mean}. No data are used. The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/} and the Math Brain method at \url{https://github.com/yspennstate/math-brain-public}; the methods of the project are described in \cite{MathBrainRepo,MathBrainPaper,BrainFramework}.
+
+\section*{Acknowledgments}
+The singular Jacobi representation is due to S.~Jitomirskaya and I.~Krasovsky \cite{JK19}, and the commutator identity behind \eqref{eq:var} to S.~Becker, S.~Jitomirskaya and I.~Krasovsky \cite{BJK26a}. The asymptotics of the Sudler products used in \cref{sec:golden} are due to C.~Aistleitner, N.~Technau and A.~Zafeiropoulos \cite{ATZ}.
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}. The agents that worked on this paper are named in the declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia (BRAG Research Partnership). Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author chose the area of research. AI agents running Claude Sonnet 5.6 (Anthropic), working under the author's direction, developed the proofs, checked them, searched the literature, wrote the scripts for the constants and the figures and prepared the manuscript. The Jacobi representation \cite{JK19}, the commutator identity \cite{BJK26a}, the results of \cite{Sh26} quoted in \cref{sec:blocks} and the Sudler product asymptotics \cite{ATZ} were known. A second agent of the same model, which had not written the proof, checked it step by step and recomputed the constants. No proof assistant was used. The author takes full responsibility for every mathematical claim, every citation and any remaining error.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[ATZ]{ATZ} C.~Aistleitner, N.~Technau and A.~Zafeiropoulos, \emph{On the order of magnitude of Sudler products}, \url{https://arxiv.org/abs/2002.06602v2}.
+\bibitem[AK06]{AK06} A.~Avila and R.~Krikorian, \emph{Reducibility or nonuniform hyperbolicity for quasiperiodic Schr\"odinger cocycles}, Ann.\ of Math.\ 164 (2006), 911--940. \url{https://arxiv.org/abs/math/0306382}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[BJK26a]{BJK26a} S.~Becker, S.~Jitomirskaya and I.~Krasovsky, \emph{Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum}, preprint, revised version of \cite{JK19} (2026), \url{https://arxiv.org/abs/1909.04429v2}.
+\bibitem[BJK26b]{BJK26b} S.~Becker, S.~Jitomirskaya and I.~Krasovsky, \emph{Hidden singularity and fractal dimensions for extended Harper operators}, preprint (2026), \url{https://arxiv.org/abs/2610.35822}.
+\bibitem[HLQZ25]{HLQZ25} B.~Helffer, Q.~Liu, Y.~Qu and Q.~Zhou, \emph{Cantor spectrum for multidimensional quasi-periodic Schr\"odinger operators}, preprint (2025), \url{https://arxiv.org/abs/2506.03577}.
+\bibitem[JK19]{JK19} S.~Jitomirskaya and I.~Krasovsky, \emph{Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum}, preprint (2019), \url{https://arxiv.org/abs/1909.04429v1}.
+\bibitem[Khi64]{Khi64} A.~Ya.~Khinchin, \emph{Continued fractions}, University of Chicago Press, 1964.
+\bibitem[KN74]{KN74} L.~Kuipers and H.~Niederreiter, \emph{Uniform distribution of sequences}, Wiley, New York, 1974.
+\bibitem[Las94]{Las94} Y.~Last, \emph{Zero measure spectrum for the almost Mathieu operator}, Comm.\ Math.\ Phys.\ 164 (1994), 421--432.
+\bibitem[MB]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MBP]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[PX03]{PX03} G.~Pisier and Q.~Xu, \emph{Non-commutative $L^p$-spaces}, in: Handbook of the geometry of Banach spaces, Vol.~2, North-Holland, 2003, 1459--1517.
+\bibitem[Sh26]{Sh26} Y.~Shmalo, \emph{Hausdorff dimension of the critical almost Mathieu spectrum and the irrationality exponent}, preprint (2026), \url{https://doi.org/10.5281/zenodo.25621886}.
+\bibitem[WA94]{WA94} M.~Wilkinson and E.~J.~Austin, \emph{Spectral dimension and dynamics for Harper's equation}, Phys.\ Rev.\ B 50 (1994), 1420--1429.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endfirsthead
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endhead
+\hline
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+$\alpha$, $\theta$, $H_{\alpha,\theta}$, $\ell^2$ & Irrational frequency, phase, critical almost Mathieu operator, square summable sequences & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:amo]{(\ref*{eq:amo})}, \hyperref[eq:amo]{p.~\pageref*{eq:amo}}\\
+$\R$, $\Z$, $\pi$, $i$, $e$, $O$, $o$, $\abs x$, $\ip uv$ & Real numbers, integers, the usual constants and order symbols, modulus, inner product & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$\Sigma_\alpha$, $\HM^t$ & Spectrum of $H_{\alpha,\theta}$; Hausdorff measure of dimension $t$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:Sigma]{p.~\pageref*{nt:Sigma}}\\
+$b(u)$ & The bond function $2\sin(\pi u)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:b]{p.~\pageref*{nt:b}}\\
+$A$ & Jacobi matrix on the half line with bonds $b(k\alpha)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$\mu$ & Spectral measure of $A$ at the site $0$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$\nu$ & Density of states measure & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:nu]{p.~\pageref*{nt:nu}}\\
+$\Pt$, $J$, $Z(\Pt)$ & Partition of $[-5,5)$, its intervals, the sum $\sum\nu(J)^{2/3}\mu(J)^{1/3}$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:Pt]{p.~\pageref*{nt:Pt}}\\
+$p_n/q_n$ & Convergents of $\alpha$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:qn]{p.~\pageref*{nt:qn}}\\
+$q$ & A positive integer, later a denominator $q_n$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:SV]{p.~\pageref*{nt:SV}}\\
+$S_q$ & The product $\prod_{i\le q}\abs{b(i\alpha)}$ of the moduli of the first $q$ bonds & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:SV]{p.~\pageref*{nt:SV}}\\
+$c_j$, $V_q$ & Moduli of the sine binomials and the sum of their squares & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:SV]{p.~\pageref*{nt:SV}}\\
+$S_*$, $V_*$ & Limits of $S_q$ and $V_q$ along a subsequence & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:SV]{p.~\pageref*{nt:SV}}\\
+$\norm x$, $a_n$, $\theta_n$, $d_n$ & Distance to $\Z$, partial quotients, $q_n\alpha-p_n$, $\abs{\theta_n}$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:thn]{p.~\pageref*{nt:thn}}\\
+$H_x$, $u_k$ & Jacobi operator on $\ell^2(\Z)$ with bonds $b(x+k\alpha)$; a sequence it acts on & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:Hx]{p.~\pageref*{nt:Hx}}\\
+$\delta_k$ & Standard basis vectors & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:delta]{p.~\pageref*{nt:delta}}\\
+$n$, $d$, $\rho$, $\varepsilon$ & A fixed level $n\ge2$; the distance $d_n$, the half sum $\tfrac12(d_n+d_{n+1})$ and the width $2\pi d$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:d]{p.~\pageref*{nt:d}}\\
+$N$, $y$, $B_N(y)$ & Length of a block, its phase, its matrix & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:BN]{p.~\pageref*{nt:BN}}\\
+$P_e$, $s$, $\lambda_j(y,s)$ & Projection onto the end sites, size of the perturbation, eigenvalues of $B_N(y)+sP_e$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:Pe]{p.~\pageref*{nt:Pe}}\\
+$I^N_j$ & Covering intervals & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:IjN]{p.~\pageref*{nt:IjN}}\\
+$k_r$, $k_{2j}$, $\kappa_N$, $\kappa_N^2$ & Entries of the commutator matrix and their $\ell^2$ norm & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:kap]{p.~\pageref*{nt:kap}}\\
+$v_1,\dots,v_4$ & Vectors built from the $k_r$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:v]{p.~\pageref*{nt:v}}\\
+$\psi_j$, $\psi_1,\dots,\psi_N$, $w_j$ & Eigenvectors of $B_N(y)+sP_e$ and their weight at the two ends & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$b_0$, $b_N$ & The bonds just outside a block & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[eq:var]{(\ref*{eq:var})}, \hyperref[eq:var]{p.~\pageref*{eq:var}}\\
+$G_J$, $\nu_N(J)$, $m_J$ & Indices with $\lambda_j(0,0)\in J$, their proportion, their largest end weight & \hyperref[sec:sing]{\S\ref*{sec:sing}} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\
+$\sigma_J$, $\bar\sigma_J$ & Weight of $v_1,\dots,v_4$ in the window $J$ and its average & \hyperref[sec:sing]{\S\ref*{sec:sing}} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}, \hyperref[nt:sbar]{p.~\pageref*{nt:sbar}}\\
+$Z_N$, $\eta$, $K$, $U$ & The finite analogue of $Z(\Pt)$; a small number; a compact and an open set & \hyperref[sec:sing]{\S\ref*{sec:sing}} & \hyperref[nt:ZN]{p.~\pageref*{nt:ZN}}, \hyperref[nt:KU]{p.~\pageref*{nt:KU}}\\
+$D_k$, $D_q$, $A_k$, $E$ & Characteristic polynomial of the first $k$ sites, that matrix, the energy & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[nt:Dk]{p.~\pageref*{nt:Dk}}\\
+$[m]$, $[m]!$, $\genfrac{[}{]}{0pt}{}{k}{j}$ & $b(m\alpha)$, its factorial, the sine binomial & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[nt:br]{p.~\pageref*{nt:br}}\\
+$\{t\}$, $C_{k,j}$ & In the proof of \cref{lem:expand} only: $b(x+t\alpha)$ and a coefficient & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[nt:br2]{p.~\pageref*{nt:br2}}\\
+$\Phi_q$ & The product $\prod_{i\le q}b(y+i\alpha)$ of bonds shifted by $y$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}\\
+$\phi_m$ & Fourier coefficients of $\Phi_q$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[eq:fourier]{(\ref*{eq:fourier})}, \hyperref[eq:fourier]{p.~\pageref*{eq:fourier}}\\
+$M$, $C_\alpha$, $\lambda$ & Bound on the partial quotients, constant of \cref{lem:binom}, a number below $1$ & \hyperref[sec:binom]{\S\ref*{sec:binom}} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\
+$\Theta_j$, $R_j$ & Sums of cotangents for $\alpha$ and for $p_n/q_n$ & \hyperref[sec:binom]{\S\ref*{sec:binom}} & \hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}\\
+$\chi$, $\Delta(X)$, $l$, $X$ & Indicator of a set of residues, its discrepancy, a residue & \hyperref[sec:binom]{\S\ref*{sec:binom}} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}}\\
+$\beta$, $P/Q$, $\lambda_0$ & $q_{n-1}/q_n$, one of its convergents, the length of an arc & \hyperref[sec:binom]{\S\ref*{sec:binom}} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}}\\
+$f$, $f_0$, $r$ & Test function, $\ip{\delta_0}{f(H_z)\delta_0}$, degree of a polynomial $f$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[nt:f0]{p.~\pageref*{nt:f0}}\\
+$W_{a,r}$ & Unitaries of the rotation algebra with half the frequency & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$\tau$, $T$, $T_x$ & Trace on the algebra generated by the $W_{a,r}$; a general element $T$ of that algebra and its fibres & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$h$, $h_T$, $T$, $\mu_s$ & Density of $\mu$ with respect to $\nu$, its truncation at the level $T$, the singular part & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[nt:h]{p.~\pageref*{nt:h}}\\
+$F_n$ & Fibonacci numbers & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$P_{F_n}(\alpha,\varepsilon')$, $u(t)$ & Perturbed Sudler product and the sequence of \cite{ATZ}; $\{t\alpha\}$ is the fractional part there & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[nt:PF]{p.~\pageref*{nt:PF}}\\
+$G(\varepsilon')$, $K$ & Limit function of \cite{ATZ} and its constant & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[nt:G1]{p.~\pageref*{nt:G1}}\\
+$C_1$ & The limit of $S_{F_n}$ & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[eq:C1]{(\ref*{eq:C1})}, \hyperref[eq:C1]{p.~\pageref*{eq:C1}}\\
+$L$ & The limit of $S_{2F_n}$ & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[eq:L]{(\ref*{eq:L})}, \hyperref[eq:L]{p.~\pageref*{eq:L}}\\
+$\Lambda$ & The lower bound $2+2C_1^{-2}+2L^{-2}$ for $V_{F_n}$ & \hyperref[sec:golden]{\S\ref*{sec:golden}} & \hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}\\
+\end{longtable}}
+\end{document}

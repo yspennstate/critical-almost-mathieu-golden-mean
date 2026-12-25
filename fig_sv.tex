@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth,height=0.42\textwidth,xmin=3.5,xmax=20.5,xtick={4,6,...,20},
+  xlabel={$n$},legend style={at={(0.97,0.60)},anchor=east},tick align=outside]
+\addplot[mark=*,blue!70!black] coordinates {(4,2.45075) (5,2.57104) (6,2.55555) (7,2.57649) (8,2.57395) (9,2.57722) (10,2.57683) (11,2.57732) (12,2.57727) (13,2.57734) (14,2.57733) (15,2.57734) (16,2.57734) (17,2.57734) (18,2.57734) (19,2.57734) (20,2.57734)};
+\addlegendentry{$V_{F_n}$}
+\addplot[mark=square*,red!80!black] coordinates {(4,2.22856) (5,2.48203) (6,2.34584) (7,2.43962) (8,2.38489) (9,2.42005) (10,2.39881) (11,2.41213) (12,2.40397) (13,2.40904) (14,2.40592) (15,2.40785) (16,2.40666) (17,2.40740) (18,2.40694) (19,2.40722) (20,2.40705)};
+\addlegendentry{$S_{F_n}$}
+\addplot[dashed,black] coordinates {(3.5,2.43491) (20.5,2.43491)};
+\addlegendentry{$\Lambda$}
+\addplot[dotted,thick,black] coordinates {(3.5,2.40711) (20.5,2.40711)};
+\addlegendentry{$C_1$}
+\end{axis}
+\end{tikzpicture}
